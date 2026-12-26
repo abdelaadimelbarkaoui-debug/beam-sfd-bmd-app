@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes" />
+  <title>مخطط القص والعزوم</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #131d31;
+      --surface-2: #1a2740;
+      --border: #253553;
+      --text: #eef2f9;
+      --muted: #93a4bd;
+      --primary: #38bdf8;
+      --shear: #38bdf8;
+      --point: #fb923c;
+      --moment: #34d399;
+      --btn-active-bg: #38bdf8;
+      --btn-active-fg: #082032;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    html[data-theme="light"] {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --shear: #0284c7;
+      --point: #ea580c;
+      --moment: #059669;
+      --btn-active-bg: #0284c7;
+      --btn-active-fg: #ffffff;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px 12px 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Segmented mode bar */
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      box-shadow: var(--shadow);
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--btn-active-bg);
+      color: var(--btn-active-fg);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .c-shear { color: var(--shear); }
+    .c-point { color: var(--point); }
+    .c-moment { color: var(--moment); }
+
+    /* Diagram card */
+    .diagram-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    svg#diagram {
+      display: block;
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .probe-bar {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .probe-values {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      direction: ltr;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Inputs */
+    .inputs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+
+    .field.disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .num-input {
+      width: 78px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .unit {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 38px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 2px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].r-point::-webkit-slider-thumb {
+      background: var(--point);
+    }
+
+    /* Steps accordion */
+    details.steps summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+      padding: 2px 0;
+    }
+
+    details.steps summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chev {
+      transition: transform 0.2s;
+      color: var(--muted);
+    }
+
+    details[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .steps-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .step-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .step-title {
+      font-weight: 700;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .eq {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      direction: ltr;
+      text-align: left;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    .eq strong {
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 2px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="6" width="20" height="2.6" rx="1.2" fill="#ffffff"/>
+            <polygon points="3.5,8.6 1.2,12.5 5.8,12.5" fill="#ffffff"/>
+            <polygon points="20.5,8.6 18.2,12.5 22.8,12.5" fill="#ffffff"/>
+            <path d="M3 18.5 Q12 8.5 21 18.5" stroke="#fde047" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <circle cx="12" cy="13.5" r="1.8" fill="#34d399"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">مخطط القص والعزوم</h1>
+          <p class="subtitle">كمرة بسيطة الارتكاز • SFD &amp; BMD</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="resetBtn" class="icon-btn" title="إعادة القيم الافتراضية" aria-label="إعادة الضبط">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button id="themeBtn" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Load Mode Selector -->
+    <div class="segmented" role="tablist" aria-label="نوع الحمل">
+      <button class="seg-btn active" data-mode="both">موزع + مركز</button>
+      <button class="seg-btn" data-mode="udl">موزع (UDL)</button>
+      <button class="seg-btn" data-mode="point">مركز (P)</button>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="ملخص النتائج">
+      <div class="kpi">
+        <span class="kpi-label">رد الفعل R<sub>A</sub></span>
+        <span id="kpiRa" class="kpi-val">—</span>
+        <span class="kpi-sub">kN ↑</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">رد الفعل R<sub>B</sub></span>
+        <span id="kpiRb" class="kpi-val">—</span>
+        <span class="kpi-sub">kN ↑</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">أقصى قص |V|</span>
+        <span id="kpiVmax" class="kpi-val c-shear">—</span>
+        <span class="kpi-sub">kN</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">أقصى عزم M<sub>max</sub></span>
+        <span id="kpiMmax" class="kpi-val c-moment">—</span>
+        <span id="kpiMloc" class="kpi-sub">kN·m</span>
+      </div>
+    </section>
+
+    <!-- Interactive Diagrams Card -->
+    <section class="card">
+      <div id="svgWrap" class="diagram-wrap">
+        <svg id="diagram" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="probe-bar">
+        <span id="probeHint">المس أو حرّك فوق المخطط لقراءة القيم عند أي مسافة x.</span>
+        <div id="probeValues" class="probe-values" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Controls Card -->
+    <section class="card inputs-list" aria-label="مدخلات الكمرة">
+      <div class="field" id="fSpan">
+        <div class="field-top">
+          <label class="field-label" for="spanNum">
+            <span class="dot" style="background:var(--primary)"></span>
+            طول الكمرة (L)
+          </label>
+          <div class="num-wrap">
+            <input id="spanNum" class="num-input" type="number" min="0.5" max="40" step="0.1" value="8" />
+            <span class="unit">m</span>
+          </div>
+        </div>
+        <input id="spanRange" type="range" min="1" max="20" step="0.25" value="8" />
+      </div>
+
+      <div class="field" id="fUdl">
+        <div class="field-top">
+          <label class="field-label" for="udlNum">
+            <span class="dot" style="background:var(--shear)"></span>
+            الحمل الموزع (w)
+          </label>
+          <div class="num-wrap">
+            <input id="udlNum" class="num-input" type="number" min="0" max="500" step="0.5" value="15" />
+            <span class="unit">kN/m</span>
+          </div>
+        </div>
+        <input id="udlRange" type="range" min="0" max="80" step="1" value="15" />
+      </div>
+
+      <div class="field" id="fPoint">
+        <div class="field-top">
+          <label class="field-label" for="pNum">
+            <span class="dot" style="background:var(--point)"></span>
+            الحمل المركز (P)
+          </label>
+          <div class="num-wrap">
+            <input id="pNum" class="num-input" type="number" min="0" max="2000" step="1" value="40" />
+            <span class="unit">kN</span>
+          </div>
+        </div>
+        <input id="pRange" class="r-point" type="range" min="0" max="200" step="5" value="40" />
+      </div>
+
+      <div class="field" id="fPos">
+        <div class="field-top">
+          <label class="field-label" for="aNum">
+            <span class="dot" style="background:var(--point)"></span>
+            مسافة الحمل من A (a)
+          </label>
+          <div class="num-wrap">
+            <input id="aNum" class="num-input" type="number" min="0" max="8" step="0.1" value="3.2" />
+            <span class="unit">m</span>
+          </div>
+        </div>
+        <input id="aRange" class="r-point" type="range" min="0" max="8" step="0.1" value="3.2" />
+      </div>
+    </section>
+
+    <!-- Step-by-step live calculations -->
+    <details class="card steps">
+      <summary>
+        <span>خطوات الحل الحسابية (مباشرة بالأرقام)</span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </summary>
+      <div id="stepsBody" class="steps-body"></div>
+    </details>
+
+    <div class="footer">
+      يعمل 100% بدون إنترنت • النتائج لأغراض التحقق السريع ويجب مراجعتها من مهندس مختص قبل التنفيذ.
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      mode: 'both',
+      L: 8.0,
+      w: 15.0,
+      P: 40.0,
+      a: 3.2,
+      hoverX: null
+    };
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const els = {
+      segBtns: document.querySelectorAll('.seg-btn'),
+      resetBtn: document.getElementById('resetBtn'),
+      themeBtn: document.getElementById('themeBtn'),
+      themeIcon: document.getElementById('themeIcon'),
+      spanRange: document.getElementById('spanRange'),
+      spanNum: document.getElementById('spanNum'),
+      udlRange: document.getElementById('udlRange'),
+      udlNum: document.getElementById('udlNum'),
+      pRange: document.getElementById('pRange'),
+      pNum: document.getElementById('pNum'),
+      aRange: document.getElementById('aRange'),
+      aNum: document.getElementById('aNum'),
+      fUdl: document.getElementById('fUdl'),
+      fPoint: document.getElementById('fPoint'),
+      fPos: document.getElementById('fPos'),
+      kpiRa: document.getElementById('kpiRa'),
+      kpiRb: document.getElementById('kpiRb'),
+      kpiVmax: document.getElementById('kpiVmax'),
+      kpiMmax: document.getElementById('kpiMmax'),
+      kpiMloc: document.getElementById('kpiMloc'),
+      svgWrap: document.getElementById('svgWrap'),
+      svg: document.getElementById('diagram'),
+      probeHint: document.getElementById('probeHint'),
+      probeValues: document.getElementById('probeValues'),
+      stepsBody: document.getElementById('stepsBody')
+    };
+
+    // Theme persistence
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('beam_theme', t); } catch (_) {}
+      els.themeIcon.innerHTML = t === 'dark'
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    (function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('beam_theme'); } catch (_) {}
+      if (saved === 'light' || saved === 'dark') {
+        applyTheme(saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        applyTheme('light');
+      } else {
+        applyTheme('dark');
+      }
+    })();
+
+    els.themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'dark' ? 'light' : 'dark');
+    });
+
+    function svgEl(tag, attrs = {}, text = null) {
+      const n = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      if (text !== null) n.textContent = text;
+      return n;
+    }
+
+    function fmt(n, d = 2) {
+      const v = Math.abs(n) < 1e-6 ? 0 : n;
+      return v.toFixed(d);
+    }
+
+    function compute() {
+      const L = Math.max(0.5, state.L);
+      const a = Math.min(L, Math.max(0, state.a));
+      const w = state.mode === 'point' ? 0 : Math.max(0, state.w);
+      const P = state.mode === 'udl' ? 0 : Math.max(0, state.P);
+
+      const Rb = (w * L) / 2 + (P * a) / L;
+      const Ra = w * L + P - Rb;
+
+      function V(x, side = 'right') {
+        let v = Ra - w * x;
+        if (P > 0 && (x > a || (x === a && side === 'right'))) v -= P;
+        return v;
+      }
+
+      function M(x) {
+        let m = Ra * x - (w * x * x) / 2;
+        if (P > 0 && x > a) m -= P * (x - a);
+        return m;
+      }
+
+      const VmaxAbs = Math.max(Math.abs(Ra), Math.abs(Rb));
+      const VaLeft = Ra - w * a;
+      const VaRight = VaLeft - P;
+
+      let xM = 0;
+      if (w === 0 && P === 0) {
+        xM = 0;
+      } else if (w === 0) {
+        xM = a;
+      } else if (P === 0) {
+        xM = L / 2;
+      } else if (VaLeft >= 0 && VaRight <= 0) {
+        xM = a;
+      } else if (VaRight > 0) {
+        xM = Math.min(L, Math.max(a, (Ra - P) / w));
+      } else {
+        xM = Math.min(a, Math.max(0, Ra / w));
+      }
+      const Mmax = M(xM);
+
+      return { L, a, w, P, Ra, Rb, VmaxAbs, VaLeft, VaRight, xM, Mmax, V, M };
+    }
+
+    function syncInputs() {
+      els.segBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+      els.fUdl.classList.toggle('disabled', state.mode === 'point');
+      els.fPoint.classList.toggle('disabled', state.mode === 'udl');
+      els.fPos.classList.toggle('disabled', state.mode === 'udl');
+
+      els.aRange.max = state.L;
+      els.aNum.max = state.L;
+      if (state.a > state.L) state.a = state.L;
+
+      els.spanRange.value = Math.min(20, Math.max(1, state.L));
+      els.spanNum.value = Number(state.L.toFixed(2));
+      els.udlRange.value = Math.min(80, state.w);
+      els.udlNum.value = Number(state.w.toFixed(2));
+      els.pRange.value = Math.min(200, state.P);
+      els.pNum.value = Number(state.P.toFixed(2));
+      els.aRange.value = state.a;
+      els.aNum.value = Number(state.a.toFixed(2));
+    }
+
+    function renderSteps(c) {
+      const items = [];
+      items.push(`
+        <div class="step-item">
+          <div class="step-title">1) رد الفعل عند B (عزم الاتزان حول A)</div>
+          <div class="eq">R_B = (w·L)/2 + (P·a)/L = (${fmt(c.w,1)}×${fmt(c.L,2)})/2 + (${fmt(c.P,1)}×${fmt(c.a,2)})/${fmt(c.L,2)} = <strong>${fmt(c.Rb,2)} kN</strong></div>
+        </div>
+      `);
+      items.push(`
+        <div class="step-item">
+          <div class="step-title">2) رد الفعل عند A (اتزان القوى العمودية)</div>
+          <div class="eq">R_A = w·L + P − R_B = ${fmt(c.w*c.L,2)} + ${fmt(c.P,2)} − ${fmt(c.Rb,2)} = <strong>${fmt(c.Ra,2)} kN</strong></div>
+        </div>
+      `);
+      if (c.P > 0) {
+        items.push(`
+          <div class="step-item">
+            <div class="step-title">3) قفزة القص عند موقع الحمل المركز (x = ${fmt(c.a,2)} m)</div>
+            <div class="eq">V(a⁻) = <strong>${fmt(c.VaLeft,2)} kN</strong> &nbsp;→&nbsp; V(a⁺) = V(a⁻) − P = <strong>${fmt(c.VaRight,2)} kN</strong></div>
+          </div>
+        `);
+      }
+      items.push(`
+        <div class="step-item">
+          <div class="step-title">${c.P > 0 ? '4' : '3'}) موقع وقيمة أقصى عزم انحناء (حيث القص = 0)</div>
+          <div class="eq">x_M = <strong>${fmt(c.xM,2)} m</strong> &nbsp;|&nbsp; M_max = M(${fmt(c.xM,2)}) = <strong>${fmt(c.Mmax,2)} kN·m</strong></div>
+        </div>
+      `);
+      els.stepsBody.innerHTML = items.join('');
+    }
+
+    function render() {
+      syncInputs();
+      const c = compute();
+
+      els.kpiRa.textContent = fmt(c.Ra, 1);
+      els.kpiRb.textContent = fmt(c.Rb, 1);
+      els.kpiVmax.textContent = fmt(c.VmaxAbs, 1);
+      els.kpiMmax.textContent = fmt(c.Mmax, 1);
+      els.kpiMloc.textContent = `kN·m @ x=${fmt(c.xM, 2)}m`;
+
+      renderSteps(c);
+
+      // Draw crisp responsive SVG
+      const W = Math.max(320, Math.floor(els.svgWrap.clientWidth || 360));
+      const H = 290;
+      const padL = 50;
+      const padR = 34;
+      const plotW = W - padL - padR;
+      const xToPx = (x) => padL + (x / c.L) * plotW;
+
+      const svg = els.svg;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('height', H);
+      svg.setAttribute('dir', 'ltr');
+      svg.innerHTML = '';
+
+      const defs = svgEl('defs');
+      const mUdl = svgEl('marker', { id: 'aUdl', markerWidth: '6', markerHeight: '6', refX: '3', refY: '5', orient: 'auto' });
+      mUdl.appendChild(svgEl('path', { d: 'M0,0 L6,0 L3,6 Z', fill: 'var(--shear)' }));
+      defs.appendChild(mUdl);
+
+      const mP = svgEl('marker', { id: 'aP', markerWidth: '8', markerHeight: '8', refX: '4', refY: '7', orient: 'auto' });
+      mP.appendChild(svgEl('path', { d: 'M0,0 L8,0 L4,8 Z', fill: 'var(--point)' }));
+      defs.appendChild(mP);
+      svg.appendChild(defs);
+
+      const beamY = 54;
+      const sfdZero = 134;
+      const sfdHalf = 34;
+      const bmdZero = 266;
+      const bmdMaxH = 62;
+
+      // Vertical guides
+      [0, c.L].forEach(xg => {
+        svg.appendChild(svgEl('line', {
+          x1: xToPx(xg), y1: beamY, x2: xToPx(xg), y2: bmdZero,
+          stroke: 'var(--border)', 'stroke-width': '1', 'stroke-dasharray': '3,3'
+        }));
+      });
+      if (c.P > 0 && c.a > 0 && c.a < c.L) {
+        svg.appendChild(svgEl('line', {
+          x1: xToPx(c.a), y1: beamY, x2: xToPx(c.a), y2: bmdZero,
+          stroke: 'var(--border)', 'stroke-width': '1', 'stroke-dasharray': '3,3'
+        }));
+      }
+
+      // === 1. BEAM SCHEMATIC ===
+      if (c.w > 0) {
+        const topY = 22;
+        svg.appendChild(svgEl('line', {
+          x1: xToPx(0), y1: topY, x2: xToPx(c.L), y2: topY,
+          stroke: 'var(--shear)', 'stroke-width': '1.6'
+        }));
+        const nArr = Math.max(5, Math.min(12, Math.floor(plotW / 38)));
+        for (let i = 0; i <= nArr; i++) {
+          const px = padL + (i / nArr) * plotW;
+          svg.appendChild(svgEl('line', {
+            x1: px, y1: topY, x2: px, y2: beamY - 9,
+            stroke: 'var(--shear)', 'stroke-width': '1.2', 'marker-end': 'url(#aUdl)'
+          }));
+        }
+        svg.appendChild(svgEl('text', {
+          x: xToPx(c.L / 2), y: 14, 'text-anchor': 'middle',
+          fill: 'var(--shear)', 'font-size': '11.5', 'font-weight': '700'
+        }, `w = ${fmt(c.w, 1)} kN/m`));
+      }
+
+      if (c.P > 0) {
+        const px = xToPx(c.a);
+        svg.appendChild(svgEl('line', {
+          x1: px, y1: 12, x2: px, y2: beamY - 12,
+          stroke: 'var(--point)', 'stroke-width': '2.6', 'marker-end': 'url(#aP)'
+        }));
+        const rightSide = c.a > c.L * 0.68;
+        svg.appendChild(svgEl('text', {
+          x: px + (rightSide ? -8 : 8), y: 34,
+          'text-anchor': rightSide ? 'end' : 'start',
+          fill: 'var(--point)', 'font-size': '11.5', 'font-weight': '700'
+        }, `P = ${fmt(c.P, 0)} kN`));
+      }
+
+      // Beam bar
+      svg.appendChild(svgEl('rect', {
+        x: xToPx(0), y: beamY - 3, width: plotW, height: 6.5, rx: 2,
+        fill: 'var(--text)'
+      }));
+
+      // Pin support A
+      const ax = xToPx(0);
+      svg.appendChild(svgEl('polygon', {
+        points: `${ax},${beamY + 3.5} ${ax - 8},${beamY + 17} ${ax + 8},${beamY + 17}`,
+        fill: 'none', stroke: 'var(--text)', 'stroke-width': '1.7'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: ax - 12, y: beamY + 14, 'text-anchor': 'end',
+        fill: 'var(--text)', 'font-size': '12', 'font-weight': '700'
+      }, 'A'));
+
+      // Roller support B
+      const bx = xToPx(c.L);
+      svg.appendChild(svgEl('polygon', {
+        points: `${bx},${beamY + 3.5} ${bx - 8},${beamY + 14} ${bx + 8},${beamY + 14}`,
+        fill: 'none', stroke: 'var(--text)', 'stroke-width': '1.7'
+      }));
+      svg.appendChild(svgEl('line', {
+        x1: bx - 9, y1: beamY + 17.5, x2: bx + 9, y2: beamY + 17.5,
+        stroke: 'var(--text)', 'stroke-width': '1.7'
+      }));
+      svg.appendChild(svgEl('text', {
+        x: bx + 12, y: beamY + 14, 'text-anchor': 'start',
+        fill: 'var(--text)', 'font-size': '12', 'font-weight': '700'
+      }, 'B'));
+
+      svg.appendChild(svgEl('text', {
+        x: xToPx(c.L / 2), y: beamY + 21, 'text-anchor': 'middle',
+        fill: 'var(--muted)', 'font-size': '11.5'
+      }, `L = ${fmt(c.L, 2)} m`));
+
+      // === 2. SHEAR FORCE DIAGRAM ===
+      const vMax = Math.max(c.VmaxAbs, 1);
+      const vToY = (v) => sfdZero - (v / vMax) * sfdHalf;
+
+      svg.appendChild(svgEl('text', { x: 4, y: sfdZero - 5, fill: 'var(--shear)', 'font-size': '11.5', 'font-weight': '700' }, 'V(x)'));
+      svg.appendChild(svgEl('text', { x: 4, y: sfdZero + 10, fill: 'var(--muted)', 'font-size': '11' }, 'kN'));
+      svg.appendChild(svgEl('line', {
+        x1: xToPx(0), y1: sfdZero, x2: xToPx(c.L), y2: sfdZero,
+        stroke: 'var(--muted)', 'stroke-width': '1', opacity: '0.55'
+      }));
+
+      const sPts = [];
+      const pushS = (x, v) => sPts.push(`${xToPx(x).toFixed(1)},${vToY(v).toFixed(1)}`);
+      pushS(0, 0);
+      pushS(0, c.Ra);
+      if (c.P > 0) {
+        pushS(c.a, c.VaLeft);
+        pushS(c.a, c.VaRight);
+      }
+      pushS(c.L, -c.Rb);
+      pushS(c.L, 0);
+
+      svg.appendChild(svgEl('polygon', { points: sPts.join(' '), fill: 'var(--shear)', 'fill-opacity': '0.2' }));
+      svg.appendChild(svgEl('polyline', { points: sPts.join(' '), fill: 'none', stroke: 'var(--shear)', 'stroke-width': '2.1' }));
+
+      if (c.VmaxAbs > 0) {
+        svg.appendChild(svgEl('text', {
+          x: xToPx(0) + 4, y: vToY(c.Ra) - 5, 'text-anchor': 'start',
+          fill: 'var(--shear)', 'font-size': '11.5', 'font-weight': '700'
+        }, `+${fmt(c.Ra, 1)}`));
+        svg.appendChild(svgEl('text', {
+          x: xToPx(c.L) - 4, y: vToY(-c.Rb) + 14, 'text-anchor': 'end',
+          fill: 'var(--shear)', 'font-size': '11.5', 'font-weight': '700'
+        }, `-${fmt(c.Rb, 1)}`));
+        svg.appendChild(svgEl('circle', { cx: xToPx(c.xM), cy: sfdZero, r: '3.5', fill: 'var(--moment)' }));
+      }
+
+      // === 3. BENDING MOMENT DIAGRAM ===
+      const mMax = Math.max(c.Mmax, 1);
+      const mToY = (m) => bmdZero - (m / mMax) * bmdMaxH;
+
+      svg.appendChild(svgEl('text', { x: 4, y: bmdZero - 32, fill: 'var(--moment)', 'font-size': '11.5', 'font-weight': '700' }, 'M(x)'));
+      svg.appendChild(svgEl('text', { x: 4, y: bmdZero - 17, fill: 'var(--muted)', 'font-size': '11' }, 'kN·m'));
+      svg.appendChild(svgEl('line', {
+        x1: xToPx(0), y1: bmdZero, x2: xToPx(c.L), y2: bmdZero,
+        stroke: 'var(--muted)', 'stroke-width': '1', opacity: '0.55'
+      }));
+
+      const xs = [];
+      for (let i = 0; i <= 72; i++) xs.push((i / 72) * c.L);
+      if (c.P > 0) xs.push(c.a);
+      xs.push(c.xM);
+      xs.sort((u, v) => u - v);
+
+      const mCurve = xs.map(x => `${xToPx(x).toFixed(1)},${mToY(c.M(x)).toFixed(1)}`);
+      const mPoly = [`${xToPx(0).toFixed(1)},${bmdZero}`, ...mCurve, `${xToPx(c.L).toFixed(1)},${bmdZero}`];
+
+      svg.appendChild(svgEl('polygon', { points: mPoly.join(' '), fill: 'var(--moment)', 'fill-opacity': '0.2' }));
+      svg.appendChild(svgEl('polyline', { points: mCurve.join(' '), fill: 'none', stroke: 'var(--moment)', 'stroke-width': '2.3' }));
+
+      if (c.Mmax > 0) {
+        const mx = xToPx(c.xM);
+        const my = mToY(c.Mmax);
+        svg.appendChild(svgEl('line', {
+          x1: mx, y1: bmdZero, x2: mx, y2: my,
+          stroke: 'var(--moment)', 'stroke-width': '1', 'stroke-dasharray': '2,2', opacity: '0.7'
+        }));
+        svg.appendChild(svgEl('circle', { cx: mx, cy: my, r: '4', fill: 'var(--moment)' }));
+        const anc = c.xM < c.L * 0.2 ? 'start' : c.xM > c.L * 0.8 ? 'end' : 'middle';
+        svg.appendChild(svgEl('text', {
+          x: mx, y: my - 9, 'text-anchor': anc,
+          fill: 'var(--moment)', 'font-size': '11.5', 'font-weight': '700'
+        }, `${fmt(c.Mmax, 1)} kN·m`));
+      }
+
+      // Crosshair layer
+      const crossLayer = svgEl('g');
+      svg.appendChild(crossLayer);
+
+      const hit = svgEl('rect', { x: padL, y: 0, width: plotW, height: H, fill: 'transparent' });
+      svg.appendChild(hit);
+
+      function updateCrosshair() {
+        crossLayer.innerHTML = '';
+        if (state.hoverX === null) {
+          els.probeHint.style.display = 'inline';
+          els.probeValues.style.display = 'none';
+          return;
+        }
+        const x = Math.min(c.L, Math.max(0, state.hoverX));
+        const px = xToPx(x);
+        const vx = c.V(x, 'right');
+        const mx = c.M(x);
+
+        crossLayer.appendChild(svgEl('line', {
+          x1: px, y1: beamY - 4, x2: px, y2: bmdZero + 4,
+          stroke: 'var(--text)', 'stroke-width': '1.2', 'stroke-dasharray': '4,3', opacity: '0.7'
+        }));
+        crossLayer.appendChild(svgEl('circle', {
+          cx: px, cy: vToY(vx), r: '4.5', fill: 'var(--shear)', stroke: 'var(--surface)', 'stroke-width': '1.6'
+        }));
+        crossLayer.appendChild(svgEl('circle', {
+          cx: px, cy: mToY(mx), r: '4.5', fill: 'var(--moment)', stroke: 'var(--surface)', 'stroke-width': '1.6'
+        }));
+
+        els.probeHint.style.display = 'none';
+        els.probeValues.style.display = 'flex';
+        els.probeValues.innerHTML = `
+          <span>x = ${fmt(x, 2)} m</span>
+          <span class="c-shear">V = ${fmt(vx, 1)} kN</span>
+          <span class="c-moment">M = ${fmt(mx, 1)} kN·m</span>
+        `;
+      }
+
+      function handlePtr(ev) {
+        const rect = svg.getBoundingClientRect();
+        const clientX = ev.touches && ev.touches.length ? ev.touches[0].clientX : ev.clientX;
+        const rel = ((clientX - rect.left) / rect.width) * W;
+        state.hoverX = ((rel - padL) / plotW) * c.L;
+        updateCrosshair();
+      }
+
+      hit.addEventListener('pointerdown', handlePtr);
+      hit.addEventListener('pointermove', handlePtr);
+      hit.addEventListener('touchstart', handlePtr, { passive: true });
+      hit.addEventListener('touchmove', handlePtr, { passive: true });
+      hit.addEventListener('pointerleave', () => {
+        state.hoverX = null;
+        updateCrosshair();
+      });
+
+      if (state.hoverX !== null) updateCrosshair();
+    }
+
+    // Event bindings
+    els.segBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        render();
+      });
+    });
+
+    function bindPair(rangeEl, numEl, key, minVal) {
+      rangeEl.addEventListener('input', () => {
+        state[key] = parseFloat(rangeEl.value) || 0;
+        if (key === 'L' && state.a > state.L) state.a = state.L;
+        render();
+      });
+      numEl.addEventListener('input', () => {
+        const v = parseFloat(numEl.value);
+        if (!Number.isNaN(v)) {
+          state[key] = Math.max(minVal, v);
+          if (key === 'L' && state.a > state.L) state.a = state.L;
+          if (key === 'a') state.a = Math.min(state.L, Math.max(0, v));
+          render();
+        }
+      });
+    }
+
+    bindPair(els.spanRange, els.spanNum, 'L', 0.5);
+    bindPair(els.udlRange, els.udlNum, 'w', 0);
+    bindPair(els.pRange, els.pNum, 'P', 0);
+    bindPair(els.aRange, els.aNum, 'a', 0);
+
+    els.resetBtn.addEventListener('click', () => {
+      state.mode = 'both';
+      state.L = 8.0;
+      state.w = 15.0;
+      state.P = 40.0;
+      state.a = 3.2;
+      state.hoverX = null;
+      render();
+    });
+
+    window.addEventListener('resize', render);
+    render();
+  </script>
+</body>
+</html>
